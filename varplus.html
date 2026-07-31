@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Tải ứng dụng VAR Plus</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: #555555;
+      line-height: 1.5;
+    }
+
+    .download-button {
+      display: inline-block;
+      width: 100%;
+      padding: 15px 20px;
+      color: #ffffff;
+      background: #1677ff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .store-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .store-links a {
+      flex: 1;
+      padding: 12px 10px;
+      color: #222222;
+      background: #eeeeee;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>VAR Plus</h1>
+
+    <p id="message">
+      Đang nhận diện thiết bị và chuyển đến kho ứng dụng phù hợp...
+    </p>
+
+    <a
+      id="downloadButton"
+      class="download-button"
+      href="https://varplus.vn/"
+    >
+      Tải ứng dụng
+    </a>
+
+    <div class="store-links">
+      <a
+        href="https://apps.apple.com/vn/app/var-plus-chuy%C3%AAn-gia-b%C3%B3ng-%C4%91%C3%A1/id6744100028?l=vi"
+      >
+        App Store
+      </a>
+
+      <a
+        href="https://play.google.com/store/apps/details?id=com.varplus.varplus&hl=vi"
+      >
+        Google Play
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const iosLink =
+      "https://apps.apple.com/vn/app/var-plus-chuy%C3%AAn-gia-b%C3%B3ng-%C4%91%C3%A1/id6744100028?l=vi";
+
+    const androidLink =
+      "https://play.google.com/store/apps/details?id=com.varplus.varplus&hl=vi";
+
+    const websiteLink = "https://varplus.vn/";
+
+    function detectDevice() {
+      const userAgent =
+        navigator.userAgent ||
+        navigator.vendor ||
+        window.opera;
+
+      if (/android/i.test(userAgent)) {
+        return {
+          device: "Android",
+          link: androidLink
+        };
+      }
+
+      if (/iPad|iPhone|iPod/.test(userAgent)) {
+        return {
+          device: "iOS",
+          link: iosLink
+        };
+      }
+
+      return {
+        device: "máy tính",
+        link: websiteLink
+      };
+    }
+
+    const result = detectDevice();
+
+    const message =
+      document.getElementById("message");
+
+    const downloadButton =
+      document.getElementById("downloadButton");
+
+    message.textContent =
+      `Đã nhận diện thiết bị ${result.device}. Đang chuyển hướng...`;
+
+    downloadButton.href = result.link;
+
+    setTimeout(() => {
+      window.location.replace(result.link);
+    }, 1000);
+  </script>
+</body>
+</html>
